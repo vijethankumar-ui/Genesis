@@ -1,28 +1,26 @@
-# Public GENESIS on Render: web process + Postgres + disk for the vault.
-# Dashboard → New → Blueprint → this repo (main). Secrets stay in Render, not git.
-# First boot downloads public chr22 data and creates demo accounts; the UI never shows passwords.
+# Free-plan GENESIS: web + Postgres. No disk (not allowed on Free).
+# Vault files are rebuilt on each cold start from fixtures/demo.vcf.gz (not the 214 MB file).
+# Free Postgres expires after 30 days unless you upgrade. Secrets stay in Render, not git.
 
 services:
   - type: web
     name: genesis
     runtime: python
-    plan: starter
+    plan: free
     region: oregon
     branch: main
     buildCommand: pip install -r requirements.txt
     startCommand: python -m app
     healthCheckPath: /health
-    disk:
-      name: genesis-data
-      mountPath: /var/data
-      sizeGB: 2
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
       - key: GENESIS_AUTO_SETUP
         value: "1"
-      - key: GENESIS_DATA_DIR
-        value: /var/data
+      - key: GENESIS_MINI_DATA
+        value: "1"
+      - key: GENESIS_VARIANTS
+        value: "50"
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
@@ -32,5 +30,5 @@ services:
 
 databases:
   - name: genesis-db
+    plan: free
     postgresMajorVersion: "16"
-    plan: basic-256mb

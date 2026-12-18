@@ -5,6 +5,8 @@ data/
 *.pem
 *.vcf
 *.vcf.gz
+!fixtures/
+!fixtures/*.vcf.gz
 *.db
 *.dump
 sign-in.txt
