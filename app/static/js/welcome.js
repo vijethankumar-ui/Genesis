@@ -1,6 +1,6 @@
 // The front door: what GENESIS is, signing in and joining.
 
-import { post, signIn } from "./api.js";
+import { get, post, signIn, useDemo } from "./api.js";
 import { button, field, form, h, icon, list, panel, redraw, say } from "./ui.js";
 import { scene } from "./scene.js";
 
@@ -98,10 +98,27 @@ function door(enter) {
   };
   function show(key) {
     const [title, text, body] = forms[key]();
-    redraw(root, list("Come in", ways, key, show), panel("light", { class: "detail", glow: "right" }, h("h2", {}, title), text && h("p", {}, text), body));
+    const demos = key === "sign-in" ? h("div", { class: "demo-accounts", hidden: true }) : null;
+    redraw(root, list("Come in", ways, key, show), panel("light", { class: "detail", glow: "right" }, h("h2", {}, title), text && h("p", {}, text), body, demos));
+    if (demos) loadDemos(demos, enter);
   }
   show("sign-in");
   return root;
+}
+
+async function loadDemos(box, enter) {
+  let accounts = [];
+  try { accounts = await get("/auth/demo"); } catch { return; }
+  if (!accounts.length) return;
+  box.hidden = false;
+  const label = (role) => role.charAt(0).toUpperCase() + role.slice(1);
+  box.append(
+    h("p", { class: "label" }, "Demo accounts"),
+    ...accounts.map((account) => h("div", { class: "demo-row" },
+      h("span", {}, h("b", {}, `Demo — ${label(account.role)}`), h("small", {}, account.email)),
+      button("Use it", async () => { await useDemo(account.email); await enter(); }),
+    )),
+  );
 }
 
 export const welcome = ({ enter }) => [slideshow(), door(enter)];

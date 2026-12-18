@@ -8,40 +8,60 @@ GENESIS lets researchers ask one question about a person's genome without ever s
 - **Researchers** propose a project. Once an admin approves it, they can ask about one person ("does P-0042 carry this version?") or about the whole group ("how many people carry it?").
 - **Admins** approve researchers and projects, hand out joining codes and check the audit log. They can't ask questions or read answers.
 
+## Screenshots
+
+Home and sign-in (demo accounts sit under **Sign in**):
+
+![Home](docs/screenshots/01-home.png)
+
+Admin home, people, and the append-only audit log:
+
+![Admin home](docs/screenshots/02-admin-home.png)
+
+![Admin people](docs/screenshots/03-admin-people.png)
+
+![Admin audit log](docs/screenshots/04-admin-audit.png)
+
+After you sign in:
+
+| Role | What you see |
+|---|---|
+| **Admin** | Home (approvals), Projects, People (joining codes), Audit log. Cannot ask genomic questions. |
+| **Researcher** | Ask (one person or a group count), Projects, Answers. Only people who consented to that purpose. |
+| **Participant** | My permissions (yes/no and end dates), Questions about me. |
+
 ## Set it up
 
-You need Python 3.11 or newer, PostgreSQL 15 or newer, and about 500 MB of space.
+You need **Python 3.11+**, **PostgreSQL 15+**, and about 500 MB of disk. Docker is not required.
 
-1. Start PostgreSQL. With Docker, choose a password and run:
+1. Make sure PostgreSQL is running on `localhost:5432`.
 
-   ```powershell
-   docker run -d --name genesis-pg -e POSTGRES_PASSWORD=choose-a-password -p 127.0.0.1:5432:5432 postgres:16
-   ```
-
-2. Install what GENESIS needs, then make your settings file:
+2. Install packages and create settings:
 
    ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\activate
    pip install -r requirements.txt
-   ```
-   ```powershell
    Copy-Item .env.example .env
    ```
 
-   Put your database password in `.env`. If this folder syncs to OneDrive, Dropbox or similar, also set `GENESIS_DATA_DIR` to a folder that doesn't.
+   Put your postgres password in `.env` as `DB_PASSWORD`. If this folder syncs to OneDrive or Dropbox, also set `GENESIS_DATA_DIR` to a folder that doesn't.
 
-3. Create the keys, the database and the first accounts, and load the genomes. This downloads 214 MB and takes a few minutes:
+3. Create keys, the database, demo accounts, and load genomes. This downloads 214 MB the first time and takes a few minutes:
 
    ```powershell
    python -m app.setup --examples
    ```
 
-   `--examples` adds a researcher with an approved project and a participant, so there's something to try. The passwords are in `sign-in.txt` in your data folder. Change them in the app, then delete that file.
-
-4. Start GENESIS and open http://localhost:8200:
+4. Start GENESIS and open **http://127.0.0.1:8200**:
 
    ```powershell
    python -m app
    ```
+
+### Demo accounts
+
+`--examples` writes emails and passwords to `data/sign-in.txt` (gitignored). On the sign-in page, use **Use it** next to Admin, Researcher, or Participant. Passwords are not shown in the UI. Change them in the app, then delete `sign-in.txt`.
 
 ## The data
 
@@ -89,17 +109,14 @@ python -m pytest
 ## Where things are
 
 ```
-app/
-  api/            the web addresses: accounts, permissions, projects, questions, admin
-  core/           settings and limits (config.py), sign-in (security.py)
-  services/       the rules: consent, questions, audit log, loading the data
-  db/             the database tables
-  static/         the pages
-  setup.py        python -m app.setup
-genesis_plugin/   the encrypted vault
-privacy/          question limits and the queries themselves
-security_testing/ the attacks and their results
-tests/            tests for the app
+app/              FastAPI app: accounts, consent, projects, questions, admin, UI
+genesis_plugin/   encrypted vault (AES-256-GCM, Ed25519, SHA-256)
+privacy/          selective queries, disclosure budgets, familial weighting
+security_testing/ attack suite and measured results
+docs/screenshots/ UI captures for this README
+tests/            app tests
+requirements.txt  Python packages
+.env.example      copy to .env and set DB_PASSWORD
 ```
 
 The font is [Nunito](https://github.com/googlefonts/nunito), under the SIL Open Font License.
