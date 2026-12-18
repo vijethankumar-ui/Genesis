@@ -76,7 +76,18 @@ def add_example_people(conn) -> None:
         add_account(conn, "participant", "Sam Okafor", "participant@example.com", participant_id=place["participant_id"])
 
 
+def vault_has_files() -> bool:
+    records = config.DATA_DIR / "vault" / "records"
+    return records.is_dir() and any(records.iterdir())
+
+
 def get_dataset():
+    if os.getenv("GENESIS_MINI_DATA") == "1":
+        path = config.ROOT / "fixtures" / "demo.vcf.gz"
+        if not path.is_file():
+            sys.exit("GENESIS_MINI_DATA is set but fixtures/demo.vcf.gz is missing.")
+        print("Using the small bundled demo VCF (free-hosting mode).")
+        return path
     path = config.RAW_DIR / dataset.VCF_NAME
     if not path.exists():
         print(f"Downloading the 1000 Genomes data for chromosome 22 (214 MB) from\n  {dataset.VCF_URL}")
@@ -114,11 +125,12 @@ def run(*, admin: str = "admin@example.com", variants: int = 5000, examples: boo
     wait_for_database()
     print("Database is ready.")
 
-    if variants and not variants_loaded():
+    refill = not vault_has_files()
+    if variants and (not variants_loaded() or refill):
         path = get_dataset()
-        print("Loading variants into the encrypted vault. This takes a few minutes.")
+        print("Loading variants into the encrypted vault.")
         with get_connection() as conn:
-            added = dataset.load(conn, question_service.vault(), path, variants)
+            added = dataset.load(conn, question_service.vault(), path, variants, refill_files=refill)
         print(f"Added {added} variants.")
 
     with get_connection() as conn:
@@ -131,7 +143,8 @@ def run(*, admin: str = "admin@example.com", variants: int = 5000, examples: boo
 
 def ensure_ready() -> None:
     """First boot on a host: keys, schema, genomes, and demo accounts. Safe to run again."""
-    run(examples=True)
+    n = int(os.getenv("GENESIS_VARIANTS", "5000"))
+    run(examples=True, variants=n)
 
 
 def main() -> None:

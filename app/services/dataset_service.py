@@ -72,23 +72,24 @@ def choose_variants(path: Path, wanted: int) -> Iterator[dict]:
             }
 
 
-def load(conn, repository, path: Path, wanted: int, report=print) -> int:
+def load(conn, repository, path: Path, wanted: int, report=print, refill_files: bool = False) -> int:
     """Store the chosen variants. Anything already stored is skipped, so this can be run again."""
     done = {row["variant_id"] for row in conn.execute("SELECT variant_id FROM variants")}
     samples, added = None, 0
     for chosen in choose_variants(path, wanted):
         record = chosen["record"]
         samples = samples or list(record["genotypes"])
-        if record["variant_id"] in done:
+        if record["variant_id"] in done and not refill_files:
             continue
         repository.store_record(record)
-        conn.execute(
-            "INSERT INTO variants VALUES (%(variant_id)s, %(chromosome)s, %(position)s, %(reference)s, %(alternate)s, %(gene)s, %(about)s)",
-            {**record, "gene": chosen["gene"], "about": chosen["about"]},
-        )
-        done.add(record["variant_id"])
-        added += 1
-        if added % 100 == 0:
+        if record["variant_id"] not in done:
+            conn.execute(
+                "INSERT INTO variants VALUES (%(variant_id)s, %(chromosome)s, %(position)s, %(reference)s, %(alternate)s, %(gene)s, %(about)s)",
+                {**record, "gene": chosen["gene"], "about": chosen["about"]},
+            )
+            done.add(record["variant_id"])
+            added += 1
+        if added and added % 100 == 0:
             conn.commit()
             report(f"  {added} variants stored")
     if added:

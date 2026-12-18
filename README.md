@@ -10,14 +10,12 @@ GENESIS lets researchers ask one question about a person's genome without ever s
 
 ## Public demo (Render)
 
-Vercel cannot run GENESIS: it has no Postgres and no disk for the encrypted vault. Host the **whole app** on [Render](https://render.com) from `render.yaml`.
+Vercel cannot run GENESIS. Host it on [Render](https://render.com) with the **Free** Blueprint in `render.yaml` (web service + Postgres, no disk).
 
-1. On Render, **New → Blueprint**, pick this GitHub repo, branch **main**.
-2. Render creates a web service, a Postgres database, and a 2 GB disk. It generates `JWT_SECRET_KEY` and `DATABASE_URL` for you — they never go in git.
-3. First boot takes several minutes (download + encrypt public chromosome-22 data, then demo accounts). The site shows a waiting page until that finishes.
-4. Open the Render URL (`https://genesis.onrender.com` if that name is free). Under **Sign in**, use **Use it** for Admin, Researcher, or Participant. Passwords stay on the server.
-
-Do not paste `.env` into Render or GitHub. If you still have a Vercel project, delete it or stop assigning this repo to it; that URL is not the demo.
+1. On Render, **New → Blueprint**, pick this GitHub repo, branch **main**. Choose the Free plans.
+2. Render sets `JWT_SECRET_KEY` and `DATABASE_URL`. Do not paste `.env`.
+3. Free instances have no disk and sleep after 15 minutes. The first request after sleep rebuilds a **small bundled demo VCF** (not the 214 MB 1000 Genomes file) and demo accounts. Free Postgres expires after 30 days unless you upgrade.
+4. Open `https://genesis.onrender.com` if that name is free. Under **Sign in**, use **Use it**. Passwords stay on the server.
 
 ## Screenshots
 
