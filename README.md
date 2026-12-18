@@ -10,11 +10,11 @@ GENESIS lets researchers ask one question about a person's genome without ever s
 
 ## Screenshots
 
-Home and sign-in (demo accounts sit under **Sign in**):
+Home and sign-in. Demo accounts sit under **Sign in** (passwords are not shown):
 
-![Home](docs/screenshots/01-home.png)
+![Home and sign-in](docs/screenshots/01-home.png)
 
-Admin home, people, and the append-only audit log:
+**Admin** — home (approvals and joining codes), people, and the append-only audit log. Admins cannot ask genomic questions.
 
 ![Admin home](docs/screenshots/02-admin-home.png)
 
@@ -22,13 +22,19 @@ Admin home, people, and the append-only audit log:
 
 ![Admin audit log](docs/screenshots/04-admin-audit.png)
 
-After you sign in:
+**Researcher** — ask about one person or the whole group, manage projects, and read answers.
 
-| Role | What you see |
-|---|---|
-| **Admin** | Home (approvals), Projects, People (joining codes), Audit log. Cannot ask genomic questions. |
-| **Researcher** | Ask (one person or a group count), Projects, Answers. Only people who consented to that purpose. |
-| **Participant** | My permissions (yes/no and end dates), Questions about me. |
+![Researcher ask](docs/screenshots/05-researcher-ask.png)
+
+![Researcher projects](docs/screenshots/06-researcher-projects.png)
+
+![Researcher answers](docs/screenshots/07-researcher-answers.png)
+
+**Participant** — yes/no and end dates for each kind of research, and every question asked about them.
+
+![Participant permissions](docs/screenshots/08-participant-permissions.png)
+
+![Participant questions](docs/screenshots/09-participant-questions.png)
 
 ## Set it up
 
