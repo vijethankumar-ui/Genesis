@@ -8,6 +8,17 @@ GENESIS lets researchers ask one question about a person's genome without ever s
 - **Researchers** propose a project. Once an admin approves it, they can ask about one person ("does P-0042 carry this version?") or about the whole group ("how many people carry it?").
 - **Admins** approve researchers and projects, hand out joining codes and check the audit log. They can't ask questions or read answers.
 
+## Public demo (Render)
+
+Vercel cannot run GENESIS: it has no Postgres and no disk for the encrypted vault. Host the **whole app** on [Render](https://render.com) from `render.yaml`.
+
+1. On Render, **New → Blueprint**, pick this GitHub repo, branch **main**.
+2. Render creates a web service, a Postgres database, and a 2 GB disk. It generates `JWT_SECRET_KEY` and `DATABASE_URL` for you — they never go in git.
+3. First boot takes several minutes (download + encrypt public chromosome-22 data, then demo accounts). The site shows a waiting page until that finishes.
+4. Open the Render URL (`https://genesis.onrender.com` if that name is free). Under **Sign in**, use **Use it** for Admin, Researcher, or Participant. Passwords stay on the server.
+
+Do not paste `.env` into Render or GitHub. If you still have a Vercel project, delete it or stop assigning this repo to it; that URL is not the demo.
+
 ## Screenshots
 
 Home and sign-in. Demo accounts sit under **Sign in** (passwords are not shown):
@@ -102,7 +113,7 @@ The first version let 6 of 15 attacks through. This one blocks all 15, and 15 mo
 - limits on how often someone can try to join
 - an outside security test
 
-It runs as one process on one computer. For use beyond that computer, put it behind HTTPS and set `GENESIS_HOSTS` to the name people will use.
+It runs as one process. The public demo is that process on Render (HTTPS, Postgres, disk). Locally it still binds to `127.0.0.1`.
 
 ## Tests
 
@@ -122,6 +133,7 @@ security_testing/ attack suite and measured results
 docs/screenshots/ UI captures for this README
 tests/            app tests
 requirements.txt  Python packages
+render.yaml       public host on Render (web + Postgres + disk)
 .env.example      copy to .env and set DB_PASSWORD
 ```
 

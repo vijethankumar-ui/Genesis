@@ -1,0 +1,36 @@
+# Public GENESIS on Render: web process + Postgres + disk for the vault.
+# Dashboard → New → Blueprint → this repo (main). Secrets stay in Render, not git.
+# First boot downloads public chr22 data and creates demo accounts; the UI never shows passwords.
+
+services:
+  - type: web
+    name: genesis
+    runtime: python
+    plan: starter
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app
+    healthCheckPath: /health
+    disk:
+      name: genesis-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: GENESIS_AUTO_SETUP
+        value: "1"
+      - key: GENESIS_DATA_DIR
+        value: /var/data
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: genesis-db
+          property: connectionString
+
+databases:
+  - name: genesis-db
+    postgresMajorVersion: "16"
+    plan: basic-256mb
