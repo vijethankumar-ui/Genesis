@@ -1,0 +1,416 @@
+{
+  "experiment_id": "T10",
+  "seed": 20261218,
+  "tau_nats": 3.0,
+  "dataset": {
+    "synthetic": false,
+    "n_samples": 400,
+    "n_snps": 40,
+    "source": "D:\\Genesis-\\data\\raw\\ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz"
+  },
+  "label_note": "approved_users_unlimited is a policy variant in this script only. It is not an implementation of Oliveira et al. or the Portuguese Beacon.",
+  "summary": {
+    "unprotected_beacon": {
+      "n_victims": 15,
+      "mean_queries": 16.733333333333334,
+      "mean_log_lr_nats": 21.613846810448397,
+      "stopped": {
+        "exhausted_panel": 15
+      }
+    },
+    "raisaro_lr_budget": {
+      "n_victims": 15,
+      "mean_queries": 2.0,
+      "mean_log_lr_nats": 4.425865231264292,
+      "stopped": {
+        "raisaro_tau": 15
+      }
+    },
+    "genesis_presence_cap": {
+      "n_victims": 15,
+      "mean_queries": 10.0,
+      "mean_log_lr_nats": 16.376189448055673,
+      "stopped": {
+        "genesis_cap": 15
+      }
+    },
+    "approved_users_unlimited": {
+      "n_victims": 15,
+      "mean_queries": 16.733333333333334,
+      "mean_log_lr_nats": 21.613846810448397,
+      "stopped": {
+        "exhausted_panel": 15
+      }
+    }
+  },
+  "runs": {
+    "unprotected_beacon": [
+      {
+        "policy": "unprotected_beacon",
+        "queries": 18,
+        "log_lr_nats": 21.292235359511523,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 23,
+        "log_lr_nats": 39.7714892467095,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 15,
+        "log_lr_nats": 21.47950034684695,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 14,
+        "log_lr_nats": 14.955571993090764,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 16,
+        "log_lr_nats": 18.364029974134457,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 15,
+        "log_lr_nats": 21.094014342599916,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 17,
+        "log_lr_nats": 21.090080764472255,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 18,
+        "log_lr_nats": 22.880563500486886,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 17,
+        "log_lr_nats": 22.18501016361731,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 16,
+        "log_lr_nats": 21.53487140640485,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 13,
+        "log_lr_nats": 12.372680182677724,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 20,
+        "log_lr_nats": 27.888621641034426,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 14,
+        "log_lr_nats": 16.209531783544843,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 15,
+        "log_lr_nats": 17.363528347969375,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "unprotected_beacon",
+        "queries": 20,
+        "log_lr_nats": 25.72597310362516,
+        "stopped": "exhausted_panel"
+      }
+    ],
+    "raisaro_lr_budget": [
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.107761626202388,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 5.1035827918528245,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.701436535418906,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 3.9611549139359363,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.131536021979556,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.628378761681013,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.499801320392674,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 5.212766407657231,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 5.2151764278696575,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.107761626202388,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 3.524063281014638,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.6051685368312025,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.03111064929162,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.131536021979556,
+        "stopped": "raisaro_tau"
+      },
+      {
+        "policy": "raisaro_lr_budget",
+        "queries": 2,
+        "log_lr_nats": 4.426743546654782,
+        "stopped": "raisaro_tau"
+      }
+    ],
+    "genesis_presence_cap": [
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 15.665838943319814,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 24.285834299389823,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 17.963002586727132,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 12.14237378499491,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 14.144232661990676,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 17.577516582480097,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 16.16698390030451,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 17.254167084295176,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 17.261913299449564,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 17.315074094261067,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 10.262781526605833,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 20.104139488232953,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 13.396333575448988,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 13.847030587849558,
+        "stopped": "genesis_cap"
+      },
+      {
+        "policy": "genesis_presence_cap",
+        "queries": 10,
+        "log_lr_nats": 18.25561930548497,
+        "stopped": "genesis_cap"
+      }
+    ],
+    "approved_users_unlimited": [
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 18,
+        "log_lr_nats": 21.292235359511523,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 23,
+        "log_lr_nats": 39.7714892467095,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 15,
+        "log_lr_nats": 21.47950034684695,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 14,
+        "log_lr_nats": 14.955571993090764,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 16,
+        "log_lr_nats": 18.364029974134457,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 15,
+        "log_lr_nats": 21.094014342599916,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 17,
+        "log_lr_nats": 21.090080764472255,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 18,
+        "log_lr_nats": 22.880563500486886,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 17,
+        "log_lr_nats": 22.18501016361731,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 16,
+        "log_lr_nats": 21.53487140640485,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 13,
+        "log_lr_nats": 12.372680182677724,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 20,
+        "log_lr_nats": 27.888621641034426,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 14,
+        "log_lr_nats": 16.209531783544843,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 15,
+        "log_lr_nats": 17.363528347969375,
+        "stopped": "exhausted_panel"
+      },
+      {
+        "policy": "approved_users_unlimited",
+        "queries": 20,
+        "log_lr_nats": 25.72597310362516,
+        "stopped": "exhausted_panel"
+      }
+    ]
+  }
+}

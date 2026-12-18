@@ -1,0 +1,465 @@
+{
+  "experiment_id": "T9",
+  "seed": 20261218,
+  "caps": {
+    "person": 10,
+    "lifetime": 30,
+    "group": 50
+  },
+  "dataset": {
+    "synthetic": false,
+    "n_samples": 400,
+    "source": "D:\\Genesis-\\data\\raw\\ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz"
+  },
+  "carrier_screening": {
+    "task": "carrier_screening",
+    "panel_size": 8,
+    "people_attempted": 20,
+    "people_completed": 3,
+    "queries_spent": 30,
+    "blocked": 17,
+    "note": "A panel larger than 10 cannot finish for any one person under QUESTIONS_PER_PERSON."
+  },
+  "allele_frequency": {
+    "task": "allele_frequency_estimation",
+    "COUNT_PRIVACY": 0.5,
+    "COUNT_STEP": 5,
+    "MIN_GROUP": 20,
+    "group_size": 400,
+    "queries_attempted": 40,
+    "queries_published": 40,
+    "mean_abs_error": 1.95,
+    "hidden_or_blocked": 0
+  },
+  "allele_frequency_rows": [
+    {
+      "variant": "rs62224609",
+      "status": "ok",
+      "exact": 63,
+      "blur": 3,
+      "published": 65,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs4965031",
+      "status": "ok",
+      "exact": 141,
+      "blur": 1,
+      "published": 140,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs376238049",
+      "status": "ok",
+      "exact": 47,
+      "blur": 2,
+      "published": 50,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs200777521",
+      "status": "ok",
+      "exact": 42,
+      "blur": -1,
+      "published": 40,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs80167676",
+      "status": "ok",
+      "exact": 42,
+      "blur": 1,
+      "published": 45,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs915675",
+      "status": "ok",
+      "exact": 380,
+      "blur": -1,
+      "published": 380,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs11703994",
+      "status": "ok",
+      "exact": 162,
+      "blur": -1,
+      "published": 160,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs62224614",
+      "status": "ok",
+      "exact": 65,
+      "blur": 0,
+      "published": 65,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs78724352",
+      "status": "ok",
+      "exact": 141,
+      "blur": -1,
+      "published": 140,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs738830",
+      "status": "ok",
+      "exact": 385,
+      "blur": 1,
+      "published": 385,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs9617528",
+      "status": "ok",
+      "exact": 167,
+      "blur": 0,
+      "published": 165,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs587626763",
+      "status": "ok",
+      "exact": 50,
+      "blur": 4,
+      "published": 55,
+      "abs_error": 5
+    },
+    {
+      "variant": "rs1811029",
+      "status": "ok",
+      "exact": 245,
+      "blur": -1,
+      "published": 245,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs573623119",
+      "status": "ok",
+      "exact": 19,
+      "blur": 0,
+      "published": 20,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs144885519",
+      "status": "ok",
+      "exact": 66,
+      "blur": 0,
+      "published": 65,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs1984317",
+      "status": "ok",
+      "exact": 386,
+      "blur": 1,
+      "published": 385,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs2019544",
+      "status": "ok",
+      "exact": 333,
+      "blur": 3,
+      "published": 335,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs371133031",
+      "status": "ok",
+      "exact": 40,
+      "blur": -4,
+      "published": 35,
+      "abs_error": 5
+    },
+    {
+      "variant": "rs148779243",
+      "status": "ok",
+      "exact": 298,
+      "blur": 0,
+      "published": 300,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs202133619",
+      "status": "ok",
+      "exact": 48,
+      "blur": -1,
+      "published": 45,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs2154832",
+      "status": "ok",
+      "exact": 329,
+      "blur": -2,
+      "published": 325,
+      "abs_error": 4
+    },
+    {
+      "variant": "rs5746311",
+      "status": "ok",
+      "exact": 85,
+      "blur": 1,
+      "published": 85,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs5746279",
+      "status": "ok",
+      "exact": 101,
+      "blur": 1,
+      "published": 100,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs112907809",
+      "status": "ok",
+      "exact": 246,
+      "blur": -4,
+      "published": 240,
+      "abs_error": 6
+    },
+    {
+      "variant": "rs2212148",
+      "status": "ok",
+      "exact": 101,
+      "blur": 4,
+      "published": 105,
+      "abs_error": 4
+    },
+    {
+      "variant": "rs201322170",
+      "status": "ok",
+      "exact": 48,
+      "blur": 1,
+      "published": 50,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs62224844",
+      "status": "ok",
+      "exact": 225,
+      "blur": -1,
+      "published": 225,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs2226497",
+      "status": "ok",
+      "exact": 397,
+      "blur": 3,
+      "published": 400,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs149933342",
+      "status": "ok",
+      "exact": 371,
+      "blur": -3,
+      "published": 370,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs537737082",
+      "status": "ok",
+      "exact": 89,
+      "blur": -2,
+      "published": 85,
+      "abs_error": 4
+    },
+    {
+      "variant": "rs201265605",
+      "status": "ok",
+      "exact": 67,
+      "blur": 2,
+      "published": 70,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs8185001",
+      "status": "ok",
+      "exact": 352,
+      "blur": 0,
+      "published": 350,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs9617160",
+      "status": "ok",
+      "exact": 96,
+      "blur": -2,
+      "published": 95,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs2186521",
+      "status": "ok",
+      "exact": 91,
+      "blur": 0,
+      "published": 90,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs200204974",
+      "status": "ok",
+      "exact": 59,
+      "blur": -1,
+      "published": 60,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs201979747",
+      "status": "ok",
+      "exact": 59,
+      "blur": -2,
+      "published": 55,
+      "abs_error": 4
+    },
+    {
+      "variant": "rs200803064",
+      "status": "ok",
+      "exact": 59,
+      "blur": 1,
+      "published": 60,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs186849518",
+      "status": "ok",
+      "exact": 59,
+      "blur": 0,
+      "published": 60,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs549935576",
+      "status": "ok",
+      "exact": 59,
+      "blur": -1,
+      "published": 60,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs566616885",
+      "status": "ok",
+      "exact": 58,
+      "blur": 0,
+      "published": 60,
+      "abs_error": 2
+    }
+  ],
+  "cohort_eligibility": {
+    "task": "cohort_eligibility_counts",
+    "COUNT_PRIVACY": 0.5,
+    "COUNT_STEP": 5,
+    "MIN_GROUP": 20,
+    "group_size": 400,
+    "queries_attempted": 12,
+    "queries_published": 12,
+    "mean_abs_error": 1.75,
+    "hidden_or_blocked": 0
+  },
+  "cohort_eligibility_rows": [
+    {
+      "variant": "rs62224609",
+      "status": "ok",
+      "exact": 63,
+      "blur": 3,
+      "published": 65,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs4965031",
+      "status": "ok",
+      "exact": 141,
+      "blur": 1,
+      "published": 140,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs376238049",
+      "status": "ok",
+      "exact": 47,
+      "blur": 2,
+      "published": 50,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs200777521",
+      "status": "ok",
+      "exact": 42,
+      "blur": -1,
+      "published": 40,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs80167676",
+      "status": "ok",
+      "exact": 42,
+      "blur": 1,
+      "published": 45,
+      "abs_error": 3
+    },
+    {
+      "variant": "rs915675",
+      "status": "ok",
+      "exact": 380,
+      "blur": -1,
+      "published": 380,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs11703994",
+      "status": "ok",
+      "exact": 162,
+      "blur": -1,
+      "published": 160,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs62224614",
+      "status": "ok",
+      "exact": 65,
+      "blur": 0,
+      "published": 65,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs78724352",
+      "status": "ok",
+      "exact": 141,
+      "blur": -1,
+      "published": 140,
+      "abs_error": 1
+    },
+    {
+      "variant": "rs738830",
+      "status": "ok",
+      "exact": 385,
+      "blur": 1,
+      "published": 385,
+      "abs_error": 0
+    },
+    {
+      "variant": "rs9617528",
+      "status": "ok",
+      "exact": 167,
+      "blur": 0,
+      "published": 165,
+      "abs_error": 2
+    },
+    {
+      "variant": "rs587626763",
+      "status": "ok",
+      "exact": 50,
+      "blur": 4,
+      "published": 55,
+      "abs_error": 5
+    }
+  ]
+}

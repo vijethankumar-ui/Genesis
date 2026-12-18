@@ -19,10 +19,10 @@ from pathlib import Path
 
 DATA = Path(tempfile.mkdtemp(prefix="genesis-test-"))
 atexit.register(shutil.rmtree, DATA, ignore_errors=True)
+os.environ.setdefault("GENESIS_AUDIT_FSYNC", "0")
 os.environ.update(
     DB_NAME="genesis_test",
     GENESIS_DATA_DIR=str(DATA),
-    GENESIS_AUDIT_FSYNC="0",
     JWT_SECRET_KEY="only-used-by-the-tests-" + uuid.uuid4().hex,
     GENESIS_VAULT_DIR=str(DATA / "vault"),
     GENESIS_MASTER_KEY_FILE=str(DATA / "keys" / "master.key"),

@@ -1,0 +1,668 @@
+{
+  "experiment_id": "T8",
+  "seed": 20261218,
+  "dataset": {
+    "vcf": "D:\\Genesis-\\data\\raw\\ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz",
+    "synthetic": false,
+    "n_samples": 400,
+    "n_snps": 40,
+    "requested_samples": 400
+  },
+  "pedigree": {
+    "source": "synthetic_fallback",
+    "synthetic": true,
+    "n_pairs": 40,
+    "note": "No 1000 Genomes PED in data/. Pairs are shuffled sample IDs, not real relatedness."
+  },
+  "unique_identification": [
+    {
+      "k": 1,
+      "variant": "rs62224609",
+      "unique_individuals": 0,
+      "fraction_unique": 0.0,
+      "n": 400
+    },
+    {
+      "k": 2,
+      "variant": "rs2226497",
+      "unique_individuals": 1,
+      "fraction_unique": 0.0025,
+      "n": 400
+    },
+    {
+      "k": 3,
+      "variant": "rs1811029",
+      "unique_individuals": 3,
+      "fraction_unique": 0.0075,
+      "n": 400
+    },
+    {
+      "k": 4,
+      "variant": "rs376238049",
+      "unique_individuals": 5,
+      "fraction_unique": 0.0125,
+      "n": 400
+    },
+    {
+      "k": 5,
+      "variant": "rs573623119",
+      "unique_individuals": 8,
+      "fraction_unique": 0.02,
+      "n": 400
+    },
+    {
+      "k": 6,
+      "variant": "rs8185001",
+      "unique_individuals": 12,
+      "fraction_unique": 0.03,
+      "n": 400
+    },
+    {
+      "k": 7,
+      "variant": "rs2019544",
+      "unique_individuals": 17,
+      "fraction_unique": 0.0425,
+      "n": 400
+    },
+    {
+      "k": 8,
+      "variant": "rs587626763",
+      "unique_individuals": 24,
+      "fraction_unique": 0.06,
+      "n": 400
+    },
+    {
+      "k": 9,
+      "variant": "rs144885519",
+      "unique_individuals": 34,
+      "fraction_unique": 0.085,
+      "n": 400
+    },
+    {
+      "k": 10,
+      "variant": "rs62224844",
+      "unique_individuals": 49,
+      "fraction_unique": 0.1225,
+      "n": 400
+    },
+    {
+      "k": 11,
+      "variant": "rs201265605",
+      "unique_individuals": 75,
+      "fraction_unique": 0.1875,
+      "n": 400
+    },
+    {
+      "k": 12,
+      "variant": "rs148779243",
+      "unique_individuals": 93,
+      "fraction_unique": 0.2325,
+      "n": 400
+    },
+    {
+      "k": 13,
+      "variant": "rs11703994",
+      "unique_individuals": 121,
+      "fraction_unique": 0.3025,
+      "n": 400
+    },
+    {
+      "k": 14,
+      "variant": "rs112907809",
+      "unique_individuals": 145,
+      "fraction_unique": 0.3625,
+      "n": 400
+    },
+    {
+      "k": 15,
+      "variant": "rs2186521",
+      "unique_individuals": 170,
+      "fraction_unique": 0.425,
+      "n": 400
+    },
+    {
+      "k": 16,
+      "variant": "rs201322170",
+      "unique_individuals": 193,
+      "fraction_unique": 0.4825,
+      "n": 400
+    },
+    {
+      "k": 17,
+      "variant": "rs4965031",
+      "unique_individuals": 213,
+      "fraction_unique": 0.5325,
+      "n": 400
+    },
+    {
+      "k": 18,
+      "variant": "rs5746311",
+      "unique_individuals": 233,
+      "fraction_unique": 0.5825,
+      "n": 400
+    },
+    {
+      "k": 19,
+      "variant": "rs200803064",
+      "unique_individuals": 256,
+      "fraction_unique": 0.64,
+      "n": 400
+    },
+    {
+      "k": 20,
+      "variant": "rs200777521",
+      "unique_individuals": 273,
+      "fraction_unique": 0.6825,
+      "n": 400
+    },
+    {
+      "k": 21,
+      "variant": "rs566616885",
+      "unique_individuals": 287,
+      "fraction_unique": 0.7175,
+      "n": 400
+    },
+    {
+      "k": 22,
+      "variant": "rs2212148",
+      "unique_individuals": 298,
+      "fraction_unique": 0.745,
+      "n": 400
+    },
+    {
+      "k": 23,
+      "variant": "rs9617528",
+      "unique_individuals": 307,
+      "fraction_unique": 0.7675,
+      "n": 400
+    },
+    {
+      "k": 24,
+      "variant": "rs2154832",
+      "unique_individuals": 314,
+      "fraction_unique": 0.785,
+      "n": 400
+    },
+    {
+      "k": 25,
+      "variant": "rs202133619",
+      "unique_individuals": 320,
+      "fraction_unique": 0.8,
+      "n": 400
+    },
+    {
+      "k": 26,
+      "variant": "rs915675",
+      "unique_individuals": 325,
+      "fraction_unique": 0.8125,
+      "n": 400
+    },
+    {
+      "k": 27,
+      "variant": "rs149933342",
+      "unique_individuals": 329,
+      "fraction_unique": 0.8225,
+      "n": 400
+    },
+    {
+      "k": 28,
+      "variant": "rs1984317",
+      "unique_individuals": 331,
+      "fraction_unique": 0.8275,
+      "n": 400
+    },
+    {
+      "k": 29,
+      "variant": "rs537737082",
+      "unique_individuals": 333,
+      "fraction_unique": 0.8325,
+      "n": 400
+    },
+    {
+      "k": 30,
+      "variant": "rs5746279",
+      "unique_individuals": 334,
+      "fraction_unique": 0.835,
+      "n": 400
+    }
+  ],
+  "cap_critique": {
+    "at_k_10": {
+      "k": 10,
+      "variant": "rs62224844",
+      "unique_individuals": 49,
+      "fraction_unique": 0.1225,
+      "n": 400
+    },
+    "at_k_30": {
+      "k": 30,
+      "variant": "rs5746279",
+      "unique_individuals": 334,
+      "fraction_unique": 0.835,
+      "n": 400
+    },
+    "note": "These are greedy common-SNP splits on the loaded matrix, not a proof that 10 or 30 is optimal."
+  },
+  "kinship_inference": {
+    "off": {
+      "charging": "off",
+      "scale": 10,
+      "weight": 0.5,
+      "pairs": 40,
+      "mean_queries": 30.0,
+      "mean_accuracy": 0.7258333333333333
+    },
+    "on_scaled_half_credit": {
+      "charging": "on",
+      "scale": 10,
+      "weight": 0.5,
+      "pairs": 40,
+      "mean_queries": 20.0,
+      "mean_accuracy": 0.745
+    },
+    "off_detail": [
+      {
+        "asked": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 17,
+        "accuracy": 0.5666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 26,
+        "accuracy": 0.8666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 26,
+        "accuracy": 0.8666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 19,
+        "accuracy": 0.6333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      {
+        "asked": 30,
+        "correct": 23,
+        "accuracy": 0.7666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 23,
+        "accuracy": 0.7666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 24,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 30,
+        "correct": 25,
+        "accuracy": 0.8333333333333334
+      },
+      {
+        "asked": 30,
+        "correct": 26,
+        "accuracy": 0.8666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 28,
+        "accuracy": 0.9333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 28,
+        "accuracy": 0.9333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      {
+        "asked": 30,
+        "correct": 26,
+        "accuracy": 0.8666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 21,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 30,
+        "correct": 25,
+        "accuracy": 0.8333333333333334
+      },
+      {
+        "asked": 30,
+        "correct": 21,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 30,
+        "correct": 25,
+        "accuracy": 0.8333333333333334
+      },
+      {
+        "asked": 30,
+        "correct": 21,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 30,
+        "correct": 25,
+        "accuracy": 0.8333333333333334
+      },
+      {
+        "asked": 30,
+        "correct": 16,
+        "accuracy": 0.5333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 21,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 30,
+        "correct": 20,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "asked": 30,
+        "correct": 28,
+        "accuracy": 0.9333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 17,
+        "accuracy": 0.5666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 19,
+        "accuracy": 0.6333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 20,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "asked": 30,
+        "correct": 16,
+        "accuracy": 0.5333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 23,
+        "accuracy": 0.7666666666666667
+      },
+      {
+        "asked": 30,
+        "correct": 21,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 30,
+        "correct": 24,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335
+      },
+      {
+        "asked": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 19,
+        "accuracy": 0.6333333333333333
+      },
+      {
+        "asked": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      {
+        "asked": 30,
+        "correct": 21,
+        "accuracy": 0.7
+      }
+    ],
+    "on_detail": [
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 11,
+        "accuracy": 0.55
+      },
+      {
+        "asked": 20,
+        "correct": 20,
+        "accuracy": 1.0
+      },
+      {
+        "asked": 20,
+        "correct": 20,
+        "accuracy": 1.0
+      },
+      {
+        "asked": 20,
+        "correct": 13,
+        "accuracy": 0.65
+      },
+      {
+        "asked": 20,
+        "correct": 10,
+        "accuracy": 0.5
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 18,
+        "accuracy": 0.9
+      },
+      {
+        "asked": 20,
+        "correct": 19,
+        "accuracy": 0.95
+      },
+      {
+        "asked": 20,
+        "correct": 18,
+        "accuracy": 0.9
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 19,
+        "accuracy": 0.95
+      },
+      {
+        "asked": 20,
+        "correct": 18,
+        "accuracy": 0.9
+      },
+      {
+        "asked": 20,
+        "correct": 12,
+        "accuracy": 0.6
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 13,
+        "accuracy": 0.65
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 19,
+        "accuracy": 0.95
+      },
+      {
+        "asked": 20,
+        "correct": 13,
+        "accuracy": 0.65
+      },
+      {
+        "asked": 20,
+        "correct": 15,
+        "accuracy": 0.75
+      },
+      {
+        "asked": 20,
+        "correct": 11,
+        "accuracy": 0.55
+      },
+      {
+        "asked": 20,
+        "correct": 13,
+        "accuracy": 0.65
+      },
+      {
+        "asked": 20,
+        "correct": 13,
+        "accuracy": 0.65
+      },
+      {
+        "asked": 20,
+        "correct": 18,
+        "accuracy": 0.9
+      },
+      {
+        "asked": 20,
+        "correct": 12,
+        "accuracy": 0.6
+      },
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 11,
+        "accuracy": 0.55
+      },
+      {
+        "asked": 20,
+        "correct": 15,
+        "accuracy": 0.75
+      },
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 15,
+        "accuracy": 0.75
+      },
+      {
+        "asked": 20,
+        "correct": 17,
+        "accuracy": 0.85
+      },
+      {
+        "asked": 20,
+        "correct": 8,
+        "accuracy": 0.4
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 16,
+        "accuracy": 0.8
+      },
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      {
+        "asked": 20,
+        "correct": 15,
+        "accuracy": 0.75
+      }
+    ]
+  }
+}

@@ -139,10 +139,7 @@ def kinship_slows_relative() -> dict:
     until = datetime.now(timezone.utc) + timedelta(days=30)
     with get_connection() as conn:
         for pid in (pair["participant_id"], pair["relative_id"]):
-            if not conn.execute(
-                "SELECT 1 FROM consent_policies WHERE subject_id = %s AND status = 'ACTIVE'", (pid,)
-            ).fetchone():
-                consent.give(conn, pid, CANCER, until, actor="privacy-test")
+            consent.give(conn, pid, CANCER, until, actor="privacy-test")
     used_before = question_service.used_about(pair["relative_id"], project, CANCER)
     ok(lab.ask(asker, project, pair["participant_id"]))
     used_after = question_service.used_about(pair["relative_id"], project, CANCER)
