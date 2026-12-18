@@ -1,0 +1,16 @@
+# Secrets and genome data must never be committed.
+.env
+data/
+*.key
+*.pem
+*.vcf
+*.vcf.gz
+*.db
+*.dump
+sign-in.txt
+
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
