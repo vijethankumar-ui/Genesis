@@ -109,7 +109,13 @@ def add_example_people(conn) -> None:
         audit.record(conn, "PROJECT_APPROVED", actor="setup", subject=project_id, reason="Example project.")
     if conn.execute("SELECT 1 FROM accounts WHERE email = %s", ("participant@example.com",)).fetchone():
         return
-    place = conn.execute("SELECT participant_id FROM participants WHERE NOT simulated ORDER BY participant_id LIMIT 1").fetchone()
+    place = conn.execute(
+        """
+        SELECT participant_id FROM participants
+        WHERE participant_id NOT IN (SELECT participant_id FROM accounts WHERE participant_id IS NOT NULL)
+        ORDER BY participant_id DESC LIMIT 1
+        """
+    ).fetchone()
     if place:
         add_account(conn, "participant", "Sam Okafor", "participant@example.com", participant_id=place["participant_id"])
 
