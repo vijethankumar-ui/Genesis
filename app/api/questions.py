@@ -24,6 +24,7 @@ class Question(BaseModel):
     purpose: str | None = None
     consent_id: str | None = None
     sample_id: str | None = None
+    capability_jti: str | None = Field(default=None, max_length=64)
 
 
 @router.post("/query")

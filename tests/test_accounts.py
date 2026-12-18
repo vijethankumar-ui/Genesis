@@ -163,6 +163,8 @@ PAGES = [
     ("GET", "/admin/overview", "admin"), ("GET", "/admin/accounts", "admin"), ("POST", f"/admin/accounts/{_ANY}/status", "admin"),
     ("POST", f"/admin/accounts/{_ANY}/reset-code", "admin"), ("POST", "/admin/participant-codes", "admin"),
     ("GET", "/admin/audit", "admin"), ("POST", "/admin/audit/verify", "admin"),
+    ("GET", "/identity/providers", "researcher"), ("POST", "/identity/challenge", "researcher"),
+    ("POST", "/identity/link", "researcher"), ("GET", "/identity/me", "researcher"),
 ]
 OPEN = {"/auth/join", "/auth/login", "/auth/reset", "/auth/logout", "/auth/me", "/auth/password", "/auth/demo", "/health", "/purposes"}
 

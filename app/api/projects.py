@@ -13,6 +13,7 @@ from app.core.security import only
 from app.db.database import get_connection
 from app.services import audit_service as audit
 from app.services import consent_service as consent
+from app.services import identity_service as identity
 from app.services import question_service as questions
 
 router = APIRouter(prefix="/projects", tags=["projects"])
@@ -136,9 +137,10 @@ def questions_left(project_id: UUID, participant_id: str, user: dict = only("res
     with get_connection() as conn:
         project = _mine(conn, project_id, user)
         policy = consent.current(conn, participant_id).get(project["purpose"])
+        pool = None if policy is None else identity.pool_for_project(conn, project)
     if policy is None:
         raise HTTPException(404, "This person hasn't agreed to this kind of research.")
-    return questions.person_budget().get_status(**questions.person_scope(participant_id, project))
+    return questions.person_budget().get_status(**questions.person_scope(participant_id, project, pool))
 
 
 @router.get("/{project_id}/questions")

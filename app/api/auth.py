@@ -107,6 +107,9 @@ def join(data: Join):
                  data.organisation if data.role == "researcher" else None, participant_id, password_hash),
             )
             audit.record(conn, "ACCOUNT_CREATED", actor=account_id, subject=participant_id, role=data.role)
+            if data.role == "researcher":
+                from app.services import identity_service as identity
+                identity.ensure_account(conn, account_id)
     except UniqueViolation as exc:
         raise HTTPException(409, "There is already an account with that email.") from exc
     return {"status": status}

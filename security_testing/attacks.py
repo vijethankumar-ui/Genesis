@@ -27,9 +27,8 @@ def _use_up(project: str, person: Browser, *askers: Browser) -> None:
 
 
 def _spent(project: str, person: Browser) -> int:
-    """Answers given about this person under this project."""
-    scope = question_service.person_scope(person.account["participant_id"], {"project_id": project, "purpose": CANCER})
-    return question_service.person_budget().get_status(**scope)["used"]
+    """Answers given about this person under this identity pool."""
+    return question_service.used_about(person.account["participant_id"], project, CANCER)
 
 
 def wrong_purpose():
@@ -139,7 +138,7 @@ def someone_elses_sample():
     sample = lab.sample_of(victim.account["participant_id"])
     yield "9", "Names someone who agreed, but asks for a victim's sample", lab.ask(attacker, project, agreed, sample_id=sample)
     yield "9b", "Names the victim, but shows the other person's permission", lab.ask(attacker, project, victim, consent_id=policy)
-    assert question_service.exposure().get_exposure(victim.account["participant_id"]) == 0
+    assert question_service.used_about(victim.account["participant_id"], project, CANCER) == 0
 
 
 def someone_elses_project():

@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.api import admin, auth, consents, projects, questions
+from app.api import admin, auth, consents, identity, projects, questions
 from app.core.config import ALLOWED_HOSTS, PURPOSES
 from app.db.database import get_connection
 from app.services.question_service import Refused
@@ -119,7 +119,7 @@ def purposes():
     return PURPOSES
 
 
-for part in (auth, consents, projects, questions, admin):
+for part in (auth, consents, projects, questions, admin, identity):
     app.include_router(part.router)
 
 

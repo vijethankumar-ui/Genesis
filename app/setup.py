@@ -53,6 +53,9 @@ def add_account(conn, role: str, name: str, email: str, **extra) -> str | None:
         (account_id, email, name, role, extra.get("organisation"), extra.get("participant_id"), security.hash_password(password)),
     )
     audit.record(conn, "ACCOUNT_CREATED", actor="setup", subject=account_id, role=role)
+    if role == "researcher":
+        from app.services import identity_service as identity
+        identity.ensure_account(conn, account_id)
     with SIGN_IN_FILE.open("a", encoding="utf-8") as out:
         out.write(f"{role:12} {email:28} {password}\n")
     return password
@@ -144,6 +147,34 @@ def get_dataset():
     return path
 
 
+def seed_kinship(conn) -> None:
+    """Documented synthetic parent-child and sibling pairs (Mendel weight 0.5)."""
+    if conn.execute("SELECT 1 FROM family_relationships LIMIT 1").fetchone():
+        return
+    ids = [row["participant_id"] for row in conn.execute(
+        "SELECT participant_id FROM participants ORDER BY participant_id").fetchall()]
+    # Pair enrolled (simulated) people only, so live joiners are not pre-charged.
+    ids = ids[: len(ids) // 2]
+    for i in range(0, min(len(ids) - 1, 40), 2):
+        conn.execute(
+            """
+            INSERT INTO family_relationships (participant_id, relative_id, relationship, weight)
+            VALUES (%s, %s, 'parent-child', 0.5)
+            ON CONFLICT DO NOTHING
+            """,
+            (ids[i], ids[i + 1]),
+        )
+    for i in range(1, min(len(ids) - 1, 21), 4):
+        conn.execute(
+            """
+            INSERT INTO family_relationships (participant_id, relative_id, relationship, weight)
+            VALUES (%s, %s, 'sibling', 0.5)
+            ON CONFLICT DO NOTHING
+            """,
+            (ids[i], ids[i + 1]),
+        )
+
+
 def wait_for_database(tries: int = 30) -> None:
     last = None
     for _ in range(tries):
@@ -176,6 +207,9 @@ def run(*, admin: str = "admin@example.com", variants: int = 5000, examples: boo
         with get_connection() as conn:
             added = dataset.load(conn, question_service.vault(), path, variants, refill_files=refill)
         print(f"Added {added} variants.")
+
+    with get_connection() as conn:
+        seed_kinship(conn)
 
     with get_connection() as conn:
         created = add_account(conn, "admin", "Admin", admin.lower())

@@ -4,6 +4,7 @@ from datetime import datetime
 from uuid import uuid4
 
 from app.services import audit_service as audit
+from app.services import capability_service as capabilities
 
 GENOMIC_DATA = "genomic_variant_data"
 RESEARCHER = "researcher"
@@ -50,6 +51,7 @@ def withdraw(conn, policy_id, *, actor, participant_id: str | None = None) -> di
         (str(actor), policy_id, participant_id, participant_id),
     ).fetchone()
     if policy:
+        capabilities.bump_and_revoke(conn, policy["subject_id"], policy["approved_purpose"])
         audit.record(conn, "CONSENT_WITHDRAWN", actor=actor, subject=policy["subject_id"],
                      purpose=policy["approved_purpose"], policy_id=policy_id)
     return policy

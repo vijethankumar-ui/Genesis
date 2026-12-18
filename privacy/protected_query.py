@@ -18,7 +18,7 @@ def execute_protected_query(
     consent_id: str,
     sample_id: str | None = None,
     cost: int = 1,
-    familial_exposure: FamilialExposure | None = None,
+    familial_exposure: FamilialExposure | bool | None = None,
 ) -> bool | int:
     """
     Execute a minimum-answer query subject to a persistent disclosure budget.

@@ -131,3 +131,63 @@ END $$;
 CREATE OR REPLACE TRIGGER audit_is_append_only
     BEFORE UPDATE OR DELETE OR TRUNCATE ON governance_audit
     FOR EACH STATEMENT EXECUTE FUNCTION refuse_audit_change();
+
+-- One human across logins (ORCID / Google / institution). Budget pools follow canonical_id.
+CREATE TABLE IF NOT EXISTS identity_subjects (
+    canonical_id TEXT PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS identity_accounts (
+    account_id UUID PRIMARY KEY REFERENCES accounts,
+    canonical_id TEXT NOT NULL REFERENCES identity_subjects
+);
+CREATE TABLE IF NOT EXISTS identity_providers (
+    provider TEXT NOT NULL,
+    provider_subject TEXT NOT NULL,
+    canonical_id TEXT NOT NULL REFERENCES identity_subjects,
+    linked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (provider, provider_subject)
+);
+
+CREATE TABLE IF NOT EXISTS disclosure_budgets (
+    participant_id TEXT NOT NULL,
+    requester_id TEXT NOT NULL,
+    project_id TEXT NOT NULL,
+    purpose TEXT NOT NULL,
+    consent_id TEXT NOT NULL,
+    budget_limit INTEGER NOT NULL,
+    used INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (participant_id, requester_id, project_id, purpose, consent_id),
+    CHECK (budget_limit > 0),
+    CHECK (used >= 0)
+);
+
+CREATE TABLE IF NOT EXISTS consent_epochs (
+    subject_id TEXT NOT NULL,
+    purpose TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (subject_id, purpose)
+);
+
+CREATE TABLE IF NOT EXISTS query_capabilities (
+    jti TEXT PRIMARY KEY,
+    account_id UUID NOT NULL REFERENCES accounts,
+    subject_id TEXT NOT NULL,
+    purpose TEXT NOT NULL,
+    budget_pool_id TEXT NOT NULL,
+    consent_version INTEGER NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL,
+    revoked_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS capabilities_lookup
+    ON query_capabilities (account_id, subject_id, purpose);
+
+CREATE TABLE IF NOT EXISTS family_relationships (
+    participant_id TEXT NOT NULL REFERENCES participants,
+    relative_id TEXT NOT NULL REFERENCES participants,
+    relationship TEXT NOT NULL,
+    weight REAL NOT NULL DEFAULT 1,
+    PRIMARY KEY (participant_id, relative_id),
+    CHECK (participant_id <> relative_id),
+    CHECK (weight > 0)
+);
