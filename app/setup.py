@@ -5,8 +5,10 @@ loads the real genome data. Run it again at any time: it only adds what is missi
 """
 
 import argparse
+import os
 import secrets
 import sys
+import time
 import urllib.request
 from uuid import uuid4
 
@@ -22,14 +24,20 @@ SIGN_IN_FILE = config.DATA_DIR / "sign-in.txt"
 def prepare_secrets() -> None:
     from genesis_plugin.crypto_vault.keys import generate_dev_keys
 
+    config.KEY_DIR.mkdir(parents=True, exist_ok=True)
     if not (config.KEY_DIR / "master.key").exists():
         generate_dev_keys(config.KEY_DIR)
         print(f"Made new vault keys in {config.KEY_DIR}. Without them the vault can't be opened, so back them up.")
     if not config.JWT_SECRET_KEY:
         config.JWT_SECRET_KEY = secrets.token_hex(32)
-        with (config.ROOT / ".env").open("a", encoding="utf-8") as env:
-            env.write(f"\nJWT_SECRET_KEY={config.JWT_SECRET_KEY}\n")
-        print("Added a new JWT_SECRET_KEY to .env.")
+        os.environ["JWT_SECRET_KEY"] = config.JWT_SECRET_KEY
+        env_path = config.ROOT / ".env"
+        try:
+            with env_path.open("a", encoding="utf-8") as env:
+                env.write(f"\nJWT_SECRET_KEY={config.JWT_SECRET_KEY}\n")
+            print("Added a new JWT_SECRET_KEY to .env.")
+        except OSError:
+            print("JWT_SECRET_KEY is set for this process. Set it as an environment variable so it survives a restart.")
 
 
 def add_account(conn, role: str, name: str, email: str, **extra) -> str | None:
@@ -81,33 +89,58 @@ def get_dataset():
     return path
 
 
+def wait_for_database(tries: int = 30) -> None:
+    last = None
+    for _ in range(tries):
+        try:
+            create_database()
+            return
+        except Exception as exc:
+            last = exc
+            time.sleep(2)
+    raise RuntimeError("PostgreSQL did not become ready.") from last
+
+
+def variants_loaded() -> bool:
+    with get_connection() as conn:
+        return conn.execute("SELECT 1 FROM variants LIMIT 1").fetchone() is not None
+
+
+def run(*, admin: str = "admin@example.com", variants: int = 5000, examples: bool = False) -> None:
+    if not config.DATABASE_URL and not config.DB_PASSWORD:
+        sys.exit("Copy .env.example to .env and fill in DB_PASSWORD first.")
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    prepare_secrets()
+    wait_for_database()
+    print("Database is ready.")
+
+    if variants and not variants_loaded():
+        path = get_dataset()
+        print("Loading variants into the encrypted vault. This takes a few minutes.")
+        with get_connection() as conn:
+            added = dataset.load(conn, question_service.vault(), path, variants)
+        print(f"Added {added} variants.")
+
+    with get_connection() as conn:
+        created = add_account(conn, "admin", "Admin", admin.lower())
+        if examples:
+            add_example_people(conn)
+    if created:
+        print(f"Sign-in details are in {SIGN_IN_FILE}. Change the passwords, then delete that file.")
+
+
+def ensure_ready() -> None:
+    """First boot on a host: keys, schema, genomes, and demo accounts. Safe to run again."""
+    run(examples=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m app.setup", description=__doc__)
     parser.add_argument("--admin", default="admin@example.com", help="email for the first admin account")
     parser.add_argument("--variants", type=int, default=5000, help="how many variants to load (0 for none)")
     parser.add_argument("--examples", action="store_true", help="also add an example researcher, project and participant")
     args = parser.parse_args()
-
-    if not config.DB_PASSWORD:
-        sys.exit("Copy .env.example to .env and fill in DB_PASSWORD first.")
-    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
-    prepare_secrets()
-    create_database()
-    print(f"Database {config.DB_NAME} is ready.")
-
-    if args.variants:
-        path = get_dataset()
-        print("Loading variants into the encrypted vault. This takes a few minutes.")
-        with get_connection() as conn:
-            added = dataset.load(conn, question_service.vault(), path, args.variants)
-        print(f"Added {added} variants.")
-
-    with get_connection() as conn:
-        created = add_account(conn, "admin", "Admin", args.admin.lower())
-        if args.examples:
-            add_example_people(conn)
-    if created:
-        print(f"Sign-in details are in {SIGN_IN_FILE}. Change the passwords, then delete that file.")
+    run(admin=args.admin, variants=args.variants, examples=args.examples)
     print("Start GENESIS with:  python -m app")
 
 

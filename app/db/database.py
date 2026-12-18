@@ -23,11 +23,12 @@ def _settings(dbname: str) -> dict:
 
 @lru_cache(maxsize=1)
 def pool() -> ConnectionPool:
-    connections = ConnectionPool(
-        kwargs={**_settings(config.DB_NAME), "row_factory": dict_row},
-        min_size=1, max_size=10, timeout=4, open=True,
-        check=ConnectionPool.check_connection,
-    )
+    wait = 30 if config.DATABASE_URL else 4
+    common = dict(min_size=1, max_size=10, timeout=wait, open=True, check=ConnectionPool.check_connection)
+    if config.DATABASE_URL:
+        connections = ConnectionPool(conninfo=config.DATABASE_URL, kwargs={"row_factory": dict_row}, **common)
+    else:
+        connections = ConnectionPool(kwargs={**_settings(config.DB_NAME), "row_factory": dict_row}, **common)
     atexit.register(connections.close)
     return connections
 
@@ -39,8 +40,13 @@ def get_connection():
 
 def create_database() -> None:
     """Create the database if it isn't there yet, then every table."""
+    schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+    if config.DATABASE_URL:
+        with get_connection() as conn:
+            conn.execute(schema)
+        return
     with psycopg.connect(**_settings("postgres"), autocommit=True) as conn:
         if not conn.execute("SELECT 1 FROM pg_database WHERE datname = %s", (config.DB_NAME,)).fetchone():
             conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(config.DB_NAME)))
     with get_connection() as conn:
-        conn.execute(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
+        conn.execute(schema)

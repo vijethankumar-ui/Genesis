@@ -8,7 +8,13 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
-# PostgreSQL
+# PostgreSQL. Render (and similar hosts) give DATABASE_URL instead of the pieces.
+DATABASE_URL = os.getenv("DATABASE_URL")
+if DATABASE_URL:
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    if "sslmode=" not in DATABASE_URL and os.getenv("RENDER"):
+        DATABASE_URL += ("&" if "?" in DATABASE_URL else "?") + "sslmode=require"
+
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = int(os.getenv("DB_PORT", "5432"))
 DB_NAME = os.getenv("DB_NAME", "genesis_app")
@@ -39,8 +45,31 @@ PROOF_SECONDS = 60         # how old a signed request may be
 MAX_FAILED_LOGINS = 5
 LOCK_MINUTES = 5
 
+def _host_from_url(value: str) -> str:
+    return value.replace("https://", "").replace("http://", "").split("/")[0].strip()
+
+
+def allowed_hosts() -> list[str]:
+    """Names this server answers to. Render and Vercel fill these in from their own env."""
+    hosts = [h.strip() for h in os.getenv("GENESIS_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h.strip()]
+    if os.getenv("RENDER"):
+        if "*.onrender.com" not in hosts:
+            hosts.append("*.onrender.com")
+        host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+        if host and host not in hosts:
+            hosts.append(host)
+    if os.getenv("VERCEL"):
+        if "*.vercel.app" not in hosts:
+            hosts.append("*.vercel.app")
+        for key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+            host = _host_from_url(os.getenv(key, ""))
+            if host and host not in hosts:
+                hosts.append(host)
+    return hosts
+
+
 # The names this server answers to. Add your own when it sits behind a domain.
-ALLOWED_HOSTS = os.getenv("GENESIS_HOSTS", "localhost,127.0.0.1,testserver").split(",")
+ALLOWED_HOSTS = allowed_hosts()
 
 # What people can agree to, and what a project can be approved for.
 PURPOSES = {
