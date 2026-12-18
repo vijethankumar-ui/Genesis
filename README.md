@@ -12,15 +12,15 @@ GENESIS lets researchers ask one question about a person's genome without ever s
 
 Home and sign-in. Demo accounts sit under **Sign in** (passwords are not shown):
 
-![Home and sign-in](docs/screenshots/01-home.png)
+<img src="docs/screenshots/01-home.png" alt="Home and sign-in" width="1920">
 
 **Admin** — home (approvals and joining codes), people, and the append-only audit log. Admins cannot ask genomic questions.
 
-![Admin home](docs/screenshots/02-admin-home.png)
+<img src="docs/screenshots/02-admin-home.png" alt="Admin home" width="1920">
 
-![Admin people](docs/screenshots/03-admin-people.png)
+<img src="docs/screenshots/03-admin-people.png" alt="Admin people" width="1920">
 
-![Admin audit log](docs/screenshots/04-admin-audit.png)
+<img src="docs/screenshots/04-admin-audit.png" alt="Admin audit log" width="1920">
 
 **Researcher** — ask about one person or the whole group, manage projects, and read answers.
 
