@@ -1,0 +1,26 @@
+id,case_name,date,gap_tags,replayable_attack,test_or_script_id,coverage_status
+01,Invitae genetic records transferred to Labcorp in bankruptcy,2024-02/2024-08,trusted_path,no_technical_replay_change_of_controller,none,documented_only
+02,Synnovis NHS London pathology ransomware (Qilin),2024-06/notified-2025-11,supply_chain;detection_lag,tampered_or_bulk_exfil_not_in_api,security_testing.attacks.changed_data,partial
+03,NHLS South Africa laboratory ransomware (BlackSuit),2024-06,integrity,disk_ciphertext_flip,security_testing.attacks.changed_data,partial
+04,GEDmatch Verogen/QIAGEN Meta Pixel lawsuits,2024-08,trusted_path,third_party_script_not_in_scope,none,documented_only
+05,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+06,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+07,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+08,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+09,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+10,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+11,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+12,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+13,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+14,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+15,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+16,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+17,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+18,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+19,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+20,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+21,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+22,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+23,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+24,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
+25,PLACEHOLDER_PASTE_FROM_SURVEY,,,,none,placeholder
