@@ -22,6 +22,7 @@ atexit.register(shutil.rmtree, DATA, ignore_errors=True)
 os.environ.update(
     DB_NAME="genesis_test",
     GENESIS_DATA_DIR=str(DATA),
+    GENESIS_AUDIT_FSYNC="0",
     JWT_SECRET_KEY="only-used-by-the-tests-" + uuid.uuid4().hex,
     GENESIS_VAULT_DIR=str(DATA / "vault"),
     GENESIS_MASTER_KEY_FILE=str(DATA / "keys" / "master.key"),
@@ -123,6 +124,8 @@ def build() -> None:
     dataset.ENROLLED = ENROLLED
     with get_connection() as conn:
         dataset.load(conn, question_service.vault(), path, wanted=30, report=lambda message: None)
+        from app.setup import seed_kinship
+        seed_kinship(conn)
 
 
 _admin: Browser | None = None
@@ -137,6 +140,8 @@ def admin() -> Browser:
                 "INSERT INTO accounts (account_id, email, name, role, status, password_hash) VALUES (%s, 'admin@test.example', 'Admin', 'admin', 'ACTIVE', %s)",
                 (uuid.uuid4(), security.hash_password(PASSWORD)),
             )
+        _admin = Browser().sign_in("admin@test.example")
+    elif _admin.get("/auth/me").status_code != 200:
         _admin = Browser().sign_in("admin@test.example")
     return _admin
 

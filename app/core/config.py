@@ -44,6 +44,7 @@ SESSION_IDLE_MINUTES = 30  # or after this long without doing anything
 PROOF_SECONDS = 60         # how old a signed request may be
 MAX_FAILED_LOGINS = 5
 LOCK_MINUTES = 5
+AUDIT_FSYNC = os.getenv("GENESIS_AUDIT_FSYNC", "1").lower() not in ("0", "false", "no")
 
 def _host_from_url(value: str) -> str:
     return value.replace("https://", "").replace("http://", "").split("/")[0].strip()
@@ -79,10 +80,13 @@ PURPOSES = {
     "ancestry_research": "Ancestry and human history",
 }
 
-# Disclosure limits
-QUESTIONS_PER_PERSON = 10      # one project, one person: shared by the whole team
-QUESTIONS_PER_PURPOSE = 30     # one person, one purpose: all projects together, for good
+# Disclosure limits. These numbers are public. Extra logins do not mint a new pool.
+# 10 ≈ one modest SNP panel about one person before a profile starts to form.
+# 30 is a lifetime cap per purpose so several approved projects cannot stack 10s forever.
+# They are a student-scale policy choice, not a fitted utility study.
+QUESTIONS_PER_PERSON = 10      # one identity pool, one person, one purpose
+QUESTIONS_PER_PURPOSE = 30     # one person, one purpose: all pools together
 GROUP_QUESTIONS = 50           # one project's questions about the whole group
 MIN_GROUP = 20                 # smallest group a count is given for
 COUNT_STEP = 5                 # counts are rounded to this, and hidden below it
-COUNT_PRIVACY = 0.5            # how much a count is blurred first: lower is blurrier
+COUNT_PRIVACY = 0.5            # geometric-noise heuristic; not a DP accountant

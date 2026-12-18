@@ -23,18 +23,19 @@ from uuid import UUID, uuid4
 from genesis_plugin.crypto_vault import StorageVault, aead
 from genesis_plugin.crypto_vault.exceptions import VaultError
 from genesis_plugin.crypto_vault.keys import load_vault_keys_from_env
-from privacy.disclosure_budget import DisclosureBudget
-from privacy.familial_exposure import FamilialExposure
 from privacy.protected_query import execute_protected_query
 from privacy.vault_repository import VaultRepository
 
 from app.core import config
 from app.db.database import get_connection
 from app.services import audit_service as audit
+from app.services import budgets
+from app.services import capability_service as capabilities
 from app.services import consent_service as consent
+from app.services import identity_service as identity
 
-# Budgets are kept per project, not per researcher, so a second account or a
-# colleague's account doesn't come with a second allowance.
+# Person-level allowance follows the project owner's canonical identity.
+# Linking two logins merges those pools. The numbers 10 and 30 are public.
 TEAM = "project-team"
 GROUP = "group"
 
@@ -51,30 +52,34 @@ def vault() -> VaultRepository:
 
 
 @lru_cache(maxsize=1)
-def person_budget() -> DisclosureBudget:
-    return DisclosureBudget(config.BUDGET_DB_PATH, default_limit=config.QUESTIONS_PER_PERSON,
-                            overall_limit=config.QUESTIONS_PER_PURPOSE)
+def person_budget():
+    return budgets.person_budget()
 
 
 @lru_cache(maxsize=1)
-def _group_budget() -> DisclosureBudget:
-    return DisclosureBudget(config.BUDGET_DB_PATH, default_limit=config.GROUP_QUESTIONS)
+def _group_budget():
+    return budgets.group_budget()
 
 
-@lru_cache(maxsize=1)
-def exposure() -> FamilialExposure:
-    return FamilialExposure(config.EXPOSURE_DB_PATH)
-
-
-def person_scope(participant_id: str, project: dict) -> dict:
-    """What a question about one person counts towards. It is tied to the purpose and
-    not to one permission, so renewing a permission doesn't start the count again."""
-    return {"participant_id": participant_id, "requester_id": TEAM, "project_id": str(project["project_id"]),
-            "purpose": project["purpose"], "consent_id": project["purpose"]}
+def person_scope(participant_id: str, project: dict, pool: str | None = None) -> dict:
+    """Counts towards the owner's identity pool and this purpose, not a hidden threshold."""
+    if pool is None:
+        with get_connection() as conn:
+            pool = identity.pool_for_project(conn, project)
+    return {"participant_id": participant_id, "requester_id": pool,
+            "project_id": identity.POOL_PROJECT, "purpose": project["purpose"], "consent_id": project["purpose"]}
 
 
 def group_budget(project_id) -> dict:
     return _group_budget().get_status(GROUP, TEAM, str(project_id), GROUP, GROUP)
+
+
+def used_about(participant_id: str, project_id: str, purpose: str | None = None) -> int:
+    with get_connection() as conn:
+        project = conn.execute("SELECT * FROM projects WHERE project_id::text = %s", (str(project_id),)).fetchone()
+        pool = identity.pool_for_project(conn, project)
+    purpose = purpose or project["purpose"]
+    return person_budget().get_status(**person_scope(participant_id, {**project, "purpose": purpose}, pool))["used"]
 
 
 # --------------------------------------------------------------------------- #
@@ -124,6 +129,17 @@ def _about_one_person(user: dict, project: dict, request) -> dict:
     with get_connection() as conn:
         policy_id = consent.authorize(conn, request.participant_id, project["purpose"], actor=user["account_id"])
         person = conn.execute("SELECT sample_id FROM participants WHERE participant_id = %s", (request.participant_id,)).fetchone()
+        pool = identity.pool_for_project(conn, project)
+        if policy_id:
+            try:
+                if getattr(request, "capability_jti", None):
+                    cap = capabilities.get(conn, request.capability_jti)
+                    capabilities.assert_live(conn, cap, request.participant_id, project["purpose"])
+                else:
+                    cap = capabilities.ensure(conn, user["account_id"], request.participant_id, project["purpose"], pool)
+                    capabilities.assert_live(conn, cap, request.participant_id, project["purpose"])
+            except PermissionError as exc:
+                raise Refused("consent", "This query token was cancelled.") from exc
     if policy_id is None:
         raise Refused("consent", "This person hasn't agreed to this kind of research.")
     if request.consent_id not in (None, policy_id):
@@ -133,14 +149,14 @@ def _about_one_person(user: dict, project: dict, request) -> dict:
     if request.sample_id not in (None, person["sample_id"]):
         raise Refused("consent", "That sample doesn't belong to this person.")
 
-    scope = person_scope(request.participant_id, project)
+    scope = person_scope(request.participant_id, project, pool)
     result = _answer(
         "There are no questions left about this person.",
         records=_open_record(user, request.variant_id), query_type="variant_presence", variant_id=request.variant_id,
-        sample_id=person["sample_id"], budget=person_budget(), familial_exposure=exposure(), **scope,
+        sample_id=person["sample_id"], budget=person_budget(), familial_exposure=True, **scope,
     )
     return {"query_type": "variant_presence", "variant_id": request.variant_id, "result": result,
-            "budget": person_budget().get_status(**scope)}
+            "budget": person_budget().get_status(**scope), "capability": cap["jti"], "consent_version": cap["consent_version"]}
 
 
 def _about_the_group(user: dict, project: dict, request) -> dict:
@@ -177,8 +193,9 @@ def _blur(variant_id: str, samples: set[str]) -> int:
 
     It comes from a secret key, the variant and the exact group. So asking again gives
     the same answer, which means it can't be averaged away, but one person more or
-    less gives an unrelated number. (This is the geometric mechanism from differential
-    privacy. Rounding alone would show a change whenever the count sat between two steps.)
+    less gives an unrelated number. This is a geometric-noise heuristic (parameter
+    COUNT_PRIVACY), not a formal differential-privacy accountant across the 50 group
+    questions. Rounding alone would show a change whenever the count sat between two steps.
     """
     group = "|".join([variant_id, *sorted(samples)]).encode("utf-8")
     chance = random.Random(hmac.digest(_answer_key(), b"genesis-count:" + group, "sha256"))
