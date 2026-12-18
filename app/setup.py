@@ -58,19 +58,57 @@ def add_account(conn, role: str, name: str, email: str, **extra) -> str | None:
     return password
 
 
+DEMO_ACCOUNTS = (
+    ("admin", "Admin", "admin@example.com", {}),
+    ("researcher", "Maya Rao", "researcher@example.com", {"organisation": "Riverside Kidney Study"}),
+    ("participant", "Sam Okafor", "participant@example.com", {}),
+)
+
+
+def restore_demo_sign_in(conn) -> None:
+    """On hosts without a disk, sign-in.txt disappears while the accounts stay in Postgres."""
+    have = set()
+    if SIGN_IN_FILE.is_file():
+        for line in SIGN_IN_FILE.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) >= 3:
+                have.add(parts[1].lower())
+    needed = []
+    for role, _name, email, _extra in DEMO_ACCOUNTS:
+        if conn.execute("SELECT 1 FROM accounts WHERE email = %s", (email,)).fetchone():
+            needed.append((role, email))
+    if needed and have.issuperset(email for _role, email in needed):
+        return
+    SIGN_IN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    for role, email in needed:
+        row = conn.execute("SELECT account_id FROM accounts WHERE email = %s", (email,)).fetchone()
+        password = security.new_code().lower()
+        conn.execute(
+            "UPDATE accounts SET password_hash = %s, failed_logins = 0, locked_until = NULL WHERE account_id = %s",
+            (security.hash_password(password), row["account_id"]),
+        )
+        lines.append(f"{role:12} {email:28} {password}\n")
+    if lines:
+        SIGN_IN_FILE.write_text("".join(lines), encoding="utf-8")
+        print("Wrote demo sign-in file (passwords are not logged).")
+
+
 def add_example_people(conn) -> None:
     """One researcher with an approved project, and one participant, to try things with."""
-    if add_account(conn, "researcher", "Maya Rao", "researcher@example.com", organisation="Riverside Kidney Study") is None:
+    add_account(conn, "researcher", "Maya Rao", "researcher@example.com", organisation="Riverside Kidney Study")
+    owner = conn.execute("SELECT account_id FROM accounts WHERE email = 'researcher@example.com'").fetchone()
+    if owner and not conn.execute("SELECT 1 FROM projects WHERE owner_id = %s", (owner["account_id"],)).fetchone():
+        project_id = uuid4()
+        conn.execute(
+            "INSERT INTO projects (project_id, title, summary, purpose, owner_id, status) VALUES (%s, %s, %s, 'organ_health', %s, 'APPROVED')",
+            (project_id, "Kidney health in later life",
+             "Are people who carry the two APOL1 changes more likely to need kidney care?", owner["account_id"]),
+        )
+        conn.execute("INSERT INTO project_members VALUES (%s, %s)", (project_id, owner["account_id"]))
+        audit.record(conn, "PROJECT_APPROVED", actor="setup", subject=project_id, reason="Example project.")
+    if conn.execute("SELECT 1 FROM accounts WHERE email = %s", ("participant@example.com",)).fetchone():
         return
-    owner = conn.execute("SELECT account_id FROM accounts WHERE email = 'researcher@example.com'").fetchone()["account_id"]
-    project_id = uuid4()
-    conn.execute(
-        "INSERT INTO projects (project_id, title, summary, purpose, owner_id, status) VALUES (%s, %s, %s, 'organ_health', %s, 'APPROVED')",
-        (project_id, "Kidney health in later life",
-         "Are people who carry the two APOL1 changes more likely to need kidney care?", owner),
-    )
-    conn.execute("INSERT INTO project_members VALUES (%s, %s)", (project_id, owner))
-    audit.record(conn, "PROJECT_APPROVED", actor="setup", subject=project_id, reason="Example project.")
     place = conn.execute("SELECT participant_id FROM participants WHERE NOT simulated ORDER BY participant_id LIMIT 1").fetchone()
     if place:
         add_account(conn, "participant", "Sam Okafor", "participant@example.com", participant_id=place["participant_id"])
@@ -137,6 +175,7 @@ def run(*, admin: str = "admin@example.com", variants: int = 5000, examples: boo
         created = add_account(conn, "admin", "Admin", admin.lower())
         if examples:
             add_example_people(conn)
+            restore_demo_sign_in(conn)
     if created:
         print(f"Sign-in details are in {SIGN_IN_FILE}. Change the passwords, then delete that file.")
 

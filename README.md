@@ -2,6 +2,8 @@
 
 **Researchers can ask. Your genome stays home.**
 
+**Live demo:** [https://genesis-l9cd.onrender.com](https://genesis-l9cd.onrender.com) — under **Sign in**, use **Use it** (Admin, Researcher, or Participant). The Free instance sleeps after 15 minutes; the first request may take about a minute.
+
 GENESIS lets researchers ask one question about a person's genome without ever seeing the genome. People decide what their genome is used for, and they can see every question.
 
 - **Participants** say yes or no to each kind of research, choose an end date, and see who asked about them.
@@ -15,7 +17,7 @@ Vercel cannot run GENESIS. Host it on [Render](https://render.com) with the **Fr
 1. On Render, **New → Blueprint**, pick this GitHub repo, branch **main**. Choose the Free plans.
 2. Render sets `JWT_SECRET_KEY` and `DATABASE_URL`. Do not paste `.env`.
 3. Free instances have no disk and sleep after 15 minutes. The first request after sleep rebuilds a **small bundled demo VCF** (not the 214 MB 1000 Genomes file) and demo accounts. Free Postgres expires after 30 days unless you upgrade.
-4. Open `https://genesis.onrender.com` if that name is free. Under **Sign in**, use **Use it**. Passwords stay on the server.
+4. This deployment: **https://genesis-l9cd.onrender.com**. Under **Sign in**, use **Use it**. Passwords stay on the server.
 
 ## Screenshots
 
