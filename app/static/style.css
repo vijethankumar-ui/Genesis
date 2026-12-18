@@ -148,6 +148,10 @@ td .button { min-height: 34px; padding: 4px 14px; font-size: 14.5px; white-space
 
 /* --- Forms ------------------------------------------------------------------------- */
 .beside { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 34px; align-items: start; } .beside > .aside { margin-top: 27px; }
+.demo-accounts { display: grid; gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.demo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 14px; background: rgb(255 255 255 / .62); border: 1px solid var(--line); }
+.demo-row span { display: grid; gap: 1px; min-width: 0; } .demo-row small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.demo-row .button { flex: none; padding: 6px 14px; }
 .paired { grid-template-columns: 1fr 1fr; gap: 15px 26px; } .paired > :not(.field) { grid-column: 1 / -1; }
 form { display: grid; gap: 15px; } .field { display: grid; gap: 5px; align-content: start; } label, .label { font-weight: 700; color: var(--heading); } .field small { color: var(--muted); }
 input:not([type="radio"]), select, textarea { width: 100%; max-width: 420px; padding: 10px 15px; border: 1px solid #948ac4; border-radius: 14px; background: #fff; color: var(--text); font: inherit; box-shadow: inset 0 2px 5px rgb(82 68 154 / .14); }

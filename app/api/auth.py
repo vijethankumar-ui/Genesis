@@ -11,6 +11,8 @@ from app.core import config, security
 from app.db.database import get_connection
 from app.services import audit_service as audit
 
+DEMO_SIGN_IN_FILE = config.DATA_DIR / "sign-in.txt"
+
 router = APIRouter(prefix="/auth", tags=["accounts"])
 
 
@@ -39,6 +41,27 @@ class Join(BaseModel):
 class SignIn(BaseModel):
     email: str = Field(min_length=1, max_length=320)
     password: str = Field(min_length=1, max_length=200)
+
+
+class DemoUse(BaseModel):
+    email: str = Field(min_length=1, max_length=320)
+
+
+def _demo_accounts(*, with_passwords: bool = False) -> list[dict]:
+    """Accounts written by ``python -m app.setup --examples``. Gone if that file was deleted."""
+    if not DEMO_SIGN_IN_FILE.is_file():
+        return []
+    accounts = []
+    for line in DEMO_SIGN_IN_FILE.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        role, email, password = parts[0], parts[1].lower(), parts[2]
+        item = {"role": role, "email": email}
+        if with_passwords:
+            item["password"] = password
+        accounts.append(item)
+    return accounts
 
 
 class ChangePassword(BaseModel):
@@ -87,6 +110,21 @@ def join(data: Join):
     except UniqueViolation as exc:
         raise HTTPException(409, "There is already an account with that email.") from exc
     return {"status": status}
+
+
+@router.get("/demo")
+def demo_accounts():
+    """Emails of local demo accounts. Passwords stay off this response."""
+    return _demo_accounts()
+
+
+@router.post("/demo")
+def demo_login(data: DemoUse, request: Request, response: Response):
+    """Sign in as a demo account from sign-in.txt without showing the password in the page."""
+    match = next((row for row in _demo_accounts(with_passwords=True) if row["email"] == data.email.strip().lower()), None)
+    if match is None:
+        raise HTTPException(404, "Those demo accounts aren't available.")
+    return login(SignIn(email=match["email"], password=match["password"]), request, response)
 
 
 @router.post("/login")

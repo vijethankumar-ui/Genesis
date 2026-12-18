@@ -164,7 +164,7 @@ PAGES = [
     ("POST", f"/admin/accounts/{_ANY}/reset-code", "admin"), ("POST", "/admin/participant-codes", "admin"),
     ("GET", "/admin/audit", "admin"), ("POST", "/admin/audit/verify", "admin"),
 ]
-OPEN = {"/auth/join", "/auth/login", "/auth/reset", "/auth/logout", "/auth/me", "/auth/password", "/health", "/purposes"}
+OPEN = {"/auth/join", "/auth/login", "/auth/reset", "/auth/logout", "/auth/me", "/auth/password", "/auth/demo", "/health", "/purposes"}
 
 
 @pytest.fixture(scope="module")

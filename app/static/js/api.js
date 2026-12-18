@@ -78,6 +78,13 @@ export async function signIn(email, password) {
   return post("/auth/login", { email, password });
 }
 
+/** Sign in with a local demo account. The password is never shown on the page. */
+export async function useDemo(email) {
+  keys = await newKeys();
+  await store("readwrite", (s) => s.put(keys, "sign-in")).catch(() => {});
+  return post("/auth/demo", { email });
+}
+
 export async function signOut() {
   await post("/auth/logout").catch(() => {});
   keys = null;
